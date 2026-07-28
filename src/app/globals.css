@@ -1,26 +1,128 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Tailwind v4 defaults `dark:` to a prefers-color-scheme media query. This
+ * site toggles a `.dark` class on <html> via next-themes instead, so `dark:`
+ * utilities need to target that class rather than OS preference.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand: violet/indigo. Accent: electric cyan. Change these to retheme
+     the whole site — every gradient/glow/badge utility below is built on
+     these tokens. */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-brand-950: #2e1065;
+
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cffafe;
+  --color-accent-200: #a5f3fc;
+  --color-accent-300: #67e8f9;
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+  --color-accent-700: #0e7490;
+  --color-accent-800: #155e75;
+  --color-accent-900: #164e63;
+  --color-accent-950: #083344;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Gradient text, e.g. <span class="text-gradient">headline</span> */
+.text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-brand-500),
+    var(--color-accent-400)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-brand-400),
+    var(--color-accent-300)
+  );
+}
+
+/* Soft radial mesh used behind hero/section backgrounds */
+.bg-mesh {
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% -10%,
+      color-mix(in srgb, var(--color-brand-500) 22%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 0%,
+      color-mix(in srgb, var(--color-accent-400) 18%, transparent),
+      transparent
+    );
+}
+
+.dark .bg-mesh {
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 20% -10%,
+      color-mix(in srgb, var(--color-brand-600) 35%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 0%,
+      color-mix(in srgb, var(--color-accent-500) 25%, transparent),
+      transparent
+    );
+}
+
+/* Glow shadows for interactive elements */
+.glow-brand {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-brand-500) 40%, transparent),
+    0 8px 30px -8px color-mix(in srgb, var(--color-brand-500) 55%, transparent);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--color-brand-500) 18%, transparent),
+    0 0 40px 4px color-mix(in srgb, var(--color-accent-400) 25%, transparent);
+}
+
+::selection {
+  background: var(--color-brand-500);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-brand-500) 40%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-brand-500) 65%, transparent);
 }
